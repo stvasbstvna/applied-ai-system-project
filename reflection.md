@@ -4,13 +4,21 @@
 
 **a. Initial design**
 
-- Briefly describe your initial UML design.
-- What classes did you include, and what responsibilities did you assign to each?
+I created a four-class architecture based on the pet care scheduling scenario:
+
+- **Task**: Represents individual care activities (walks, feeding, meds, etc.). Attributes include description, time (HH:MM), duration_minutes, priority (low/medium/high), frequency (once/daily/weekly), and completion status. Methods allow marking tasks complete and rescheduling.
+
+- **Pet**: Represents a pet profile with name, species, and age. Manages a list of tasks with methods to add/remove tasks and filter by completion status.
+
+- **Owner**: Acts as the root entity managing multiple pets. Provides access to all pets and aggregates all tasks across them.
+
+- **Scheduler**: The "brain" of the system. References an Owner and provides core algorithmic operations: sorting tasks by time or priority, filtering by pet/status, detecting time conflicts, handling recurring tasks, and generating a daily plan.
+
+The relationships are: Owner → (manages) → Pet → (contains) → Task. The Scheduler operates on the Owner's data.
 
 **b. Design changes**
 
-- Did your design change during implementation?
-- If yes, describe at least one change and why you made it.
+No major changes were needed. The design held up well through implementation. The use of Python dataclasses kept the code clean and minimal.
 
 ---
 
