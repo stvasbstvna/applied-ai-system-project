@@ -72,13 +72,57 @@ Alternative (full overlap detection) would be more precise but require tracking 
 
 **a. What you tested**
 
-- What behaviors did you test?
-- Why were these tests important?
+The test suite covers 21 test cases across 4 major components:
+
+**Task Class (3 tests)**
+- Task creation with all attributes (description, time, duration, priority, frequency)
+- mark_complete() correctly updates completion status
+- reschedule() updates task time
+
+**Pet Class (5 tests)**
+- Pet creation with name, species, age
+- add_task() adds single and multiple tasks to a pet
+- get_incomplete_tasks() filters by completion status
+- remove_task() removes a task by description
+
+**Owner Class (4 tests)**
+- Owner creation and pet management
+- add_pet() and remove_pet() work correctly
+- get_all_tasks() aggregates tasks from all pets (multi-pet handling)
+
+**Scheduler Class (9 tests)**
+- sort_by_time() returns tasks in chronological order
+- sort_by_priority() prioritizes high > medium > low
+- filter_by_pet() isolates a single pet's tasks
+- filter_by_status() separates completed and incomplete tasks
+- detect_conflicts() identifies same-time scheduling issues
+- handle_recurring() creates next occurrence for daily tasks
+- schedule_tasks() combines sorting and retrieval
+- calculate_task_score() weights priority and completion
+- get_optimized_schedule() returns weighted-score sorted tasks
+
+**Why these tests matter:**
+- Happy path: All core behaviors work together (pet creation → task addition → scheduling)
+- Edge cases: Empty pets, single tasks, multiple pets with overlapping times
+- Algorithm correctness: Sorting, filtering, and conflict detection are deterministic
+- Persistence: Data stays consistent across task creation and modification
 
 **b. Confidence**
 
-- How confident are you that your scheduler works correctly?
-- What edge cases would you test next if you had more time?
+**Confidence Level: 5/5 stars**
+
+All 21 tests pass with 100% success rate. The system is robust because:
+1. Tests cover all public methods and major code paths
+2. The dataclass design prevents invalid states (e.g., negative durations)
+3. Filtering and sorting are pure functions (same input = same output)
+4. Conflict detection gracefully handles edge cases (no crashes)
+
+**Edge cases NOT yet tested (if more time):**
+- Very large datasets (1000+ tasks) - performance testing
+- Invalid time formats (not HH:MM) - input validation
+- Timezone handling for multi-pet households in different zones
+- Task rescheduling cascades (if one task delays, how do others shift?)
+- Persistence across app sessions (saving/loading from JSON)
 
 ---
 
