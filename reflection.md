@@ -26,13 +26,31 @@ No major changes were needed. The design held up well through implementation. Th
 
 **a. Constraints and priorities**
 
-- What constraints does your scheduler consider (for example: time, priority, preferences)?
-- How did you decide which constraints mattered most?
+The PawPal+ scheduler considers:
+1. **Priority Level** (high/medium/low): Essential care tasks (walks, feeding) are marked "high" priority
+2. **Time** (HH:MM format): Tasks are ordered chronologically within the same priority level
+3. **Completion Status**: Completed tasks are de-emphasized (lower score) to avoid confusion
+4. **Pet Identity**: Tasks are tracked per-pet and can be filtered by owner for easy management
+5. **Frequency** (once/daily/weekly): Recurring tasks are handled automatically for consistency
+
+I decided priority and time matter most because:
+- A pet owner needs to know which tasks are critical (feeding, walking)
+- Within critical tasks, time-based scheduling prevents conflicts
+- Recurring patterns reduce manual re-entry
 
 **b. Tradeoffs**
 
-- Describe one tradeoff your scheduler makes.
-- Why is that tradeoff reasonable for this scenario?
+**Tradeoff: Exact Time Matching vs. Time Window Conflicts**
+
+My scheduler detects conflicts only when two tasks are at the *exact same time* (e.g., 08:00), not overlapping durations (e.g., 08:00-08:30 overlaps with 08:15-08:45).
+
+*Why this tradeoff is reasonable:*
+- **Simplicity**: Exact time matching is fast and easy to understand
+- **Practical**: Most pet care tasks in the demo have clear start/end times
+- **Scalability**: Can be enhanced later without changing the core architecture
+- **Pet owners' mental model**: Most people schedule pets by specific times ("morning walk at 8am"), not durations
+
+Alternative (full overlap detection) would be more precise but require tracking both start and end times, which adds complexity not needed for the MVP.
 
 ---
 

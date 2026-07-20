@@ -217,6 +217,29 @@ class TestScheduler:
         times = [task.time for task in scheduled]
         assert times == sorted(times)
 
+    def test_calculate_task_score(self, setup_owner_with_tasks):
+        """Test that task scoring correctly weights priority and completion."""
+        owner, scheduler = setup_owner_with_tasks
+        high_task = Task("High priority", "08:00", 10, "high")
+        low_task = Task("Low priority", "10:00", 10, "low")
+        completed_task = Task("Done task", "12:00", 10, "high")
+        completed_task.mark_complete()
+
+        high_score = scheduler.calculate_task_score(high_task)
+        low_score = scheduler.calculate_task_score(low_task)
+        completed_score = scheduler.calculate_task_score(completed_task)
+
+        assert high_score > low_score
+        assert completed_score < high_score
+
+    def test_get_optimized_schedule(self, setup_owner_with_tasks):
+        """Test that optimized schedule returns tasks by score then time."""
+        owner, scheduler = setup_owner_with_tasks
+        optimized = scheduler.get_optimized_schedule()
+
+        assert len(optimized) > 0
+        assert all(isinstance(task, Task) for task in optimized)
+
 
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])

@@ -164,3 +164,19 @@ class Scheduler:
             plan += f"  {task}\n"
 
         return plan
+
+    def calculate_task_score(self, task: Task) -> float:
+        """Calculate a priority score for a task (higher = more urgent)."""
+        score = 0.0
+        priority_weights = {"high": 3.0, "medium": 2.0, "low": 1.0}
+        score += priority_weights.get(task.priority, 1.0)
+
+        if task.completed:
+            score *= 0.5
+
+        return score
+
+    def get_optimized_schedule(self) -> List[Task]:
+        """Return tasks sorted by calculated priority score, then by time."""
+        tasks = self.owner.get_all_tasks()
+        return sorted(tasks, key=lambda t: (-self.calculate_task_score(t), t.time))
