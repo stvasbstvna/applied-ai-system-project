@@ -38,8 +38,10 @@ classDiagram
         +filter_by_pet(tasks: list, pet_name: str) list~Task~
         +filter_by_status(tasks: list, completed: bool) list~Task~
         +detect_conflicts(tasks: list) list~str~
-        +handle_recurring(task: Task) void
-        +get_daily_plan(date: str) list~Task~
+        +handle_recurring(task: Task) Task
+        +get_daily_plan(date: str) str
+        +calculate_task_score(task: Task) float
+        +get_optimized_schedule() list~Task~
     }
 
     Owner --> Pet : manages

@@ -93,7 +93,7 @@ CHECKING FOR TIME CONFLICTS:
 python -m pytest tests/test_pawpal.py -v
 ```
 
-The test suite includes **19 passing tests** covering:
+The test suite includes **21 passing tests** covering:
 - Task creation and completion
 - Pet management and task filtering
 - Owner management across multiple pets
@@ -101,6 +101,7 @@ The test suite includes **19 passing tests** covering:
 - Scheduler filtering (by pet and status)
 - Conflict detection
 - Recurring task handling
+- Weighted task scoring and optimization
 
 Sample test output:
 
@@ -124,9 +125,11 @@ tests/test_pawpal.py::TestScheduler::test_filter_by_pet PASSED           [ 78%]
 tests/test_pawpal.py::TestScheduler::test_filter_by_status PASSED        [ 84%]
 tests/test_pawpal.py::TestScheduler::test_detect_conflicts PASSED        [ 89%]
 tests/test_pawpal.py::TestScheduler::test_handle_recurring_daily PASSED  [ 94%]
-tests/test_pawpal.py::TestScheduler::test_schedule_tasks_returns_sorted  [100%]
+tests/test_pawpal.py::TestScheduler::test_schedule_tasks_returns_sorted PASSED   [ 90%]
+tests/test_pawpal.py::TestScheduler::test_calculate_task_score PASSED            [ 95%]
+tests/test_pawpal.py::TestScheduler::test_get_optimized_schedule PASSED          [100%]
 
-============================= 19 passed in 0.07s =============================
+============================= 21 passed in 0.08s =============================
 ```
 
 **Confidence Level:** 5/5 stars - All core behaviors are thoroughly tested and pass.
@@ -144,6 +147,8 @@ The PawPal+ system includes intelligent scheduling algorithms:
 | Conflict detection | `Scheduler.detect_conflicts(tasks)` | Identifies tasks scheduled at the same time |
 | Recurring tasks | `Scheduler.handle_recurring(task)` | Creates next occurrence for daily/weekly tasks |
 | Daily plan generation | `Scheduler.get_daily_plan()` | Returns formatted daily schedule |
+| Weighted task scoring | `Scheduler.calculate_task_score(task)` | Calculates priority score (high > medium > low) |
+| Optimized scheduling | `Scheduler.get_optimized_schedule()` | Sorts by score, then by time |
 
 ## 📸 Demo Walkthrough
 

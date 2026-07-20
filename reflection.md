@@ -58,13 +58,46 @@ Alternative (full overlap detection) would be more precise but require tracking 
 
 **a. How you used AI**
 
-- How did you use AI tools during this project (for example: design brainstorming, debugging, refactoring)?
-- What kinds of prompts or questions were most helpful?
+I used Claude AI extensively for:
+
+1. **System Design (Phase 1)**
+   - Prompt: "I'm designing a pet care scheduling system with Owner, Pet, Task, and Scheduler classes. Create a Mermaid UML diagram showing their relationships and key methods."
+   - Result: Received a complete class diagram that defined the structure I implemented
+
+2. **Implementation (Phases 2-4)**
+   - Prompt: "Implement the Task, Pet, Owner, and Scheduler classes using Python dataclasses. Include sorting, filtering, and conflict detection methods."
+   - Result: Got a solid foundation with all major methods; I refined the string representations for Windows console compatibility
+
+3. **Test Generation (Phase 5)**
+   - Prompt: "Write pytest cases for Task completion, Pet task management, sorting, filtering, and conflict detection."
+   - Result: Generated 19 tests that I reviewed and extended with 2 additional tests for the scoring algorithm
+
+4. **UI Integration (Phase 3)**
+   - Prompt: "Connect the Task/Pet/Owner/Scheduler classes to Streamlit. Use st.session_state to persist the Owner object across page refreshes."
+   - Result: Got a working UI framework; I refactored it to add tabs and improved the layout
+
+**Most helpful prompts:**
+- Specific, example-driven prompts worked best (e.g., "write a test that marks a task complete and verifies the status changed")
+- Asking for code in small, testable chunks rather than entire systems at once
+- Requesting explanations alongside code helped me understand design choices
 
 **b. Judgment and verification**
 
-- Describe one moment where you did not accept an AI suggestion as-is.
-- How did you evaluate or verify what the AI suggested?
+**Moment where I rejected an AI suggestion:**
+
+The AI initially suggested using emoji characters in Task.__str__() output (✓, ○, ⚠️) for visual clarity. I rejected this because:
+
+1. **Windows console encoding issues**: The script failed with UnicodeEncodeError on cp1252 encoding
+2. **Cross-platform portability**: Not all terminals support emoji equally
+3. **Simplicity**: ASCII alternatives ([X], [ ], [CONFLICT]) are equally clear
+
+**How I verified:**
+- Tested main.py and saw the encoding error
+- Checked the error traceback to identify the source (emoji in __str__)
+- Replaced with ASCII characters and re-ran the script successfully
+- All tests still passed, confirming the change was safe
+
+This taught me that AI suggestions are excellent starting points, but implementation details (especially I/O and cross-platform concerns) require human judgment.
 
 ---
 
@@ -130,12 +163,45 @@ All 21 tests pass with 100% success rate. The system is robust because:
 
 **a. What went well**
 
-- What part of this project are you most satisfied with?
+I'm most satisfied with:
+
+1. **UML → Implementation alignment**: The UML diagram I designed in Phase 1 matched the final code almost perfectly. No major refactors were needed, showing good upfront design.
+
+2. **Test-first thinking**: Creating comprehensive tests (21 tests, 100% pass rate) *before* touching the UI gave me confidence that the core logic was solid. When I later integrated the UI in Phase 3, there were no bugs in the scheduler itself.
+
+3. **Separation of concerns**: The clean separation between:
+   - `pawpal_system.py` (pure logic, no UI dependencies)
+   - `main.py` (CLI demo, standalone testing)
+   - `app.py` (Streamlit UI, thin layer on top)
+   
+   Made each component easy to test and debug independently.
+
+4. **AI collaboration rhythm**: Using AI for initial scaffolding + human refinement worked well. I didn't blindly accept everything AI suggested; I tested it, found issues (emoji encoding), and fixed them.
 
 **b. What you would improve**
 
-- If you had another iteration, what would you improve or redesign?
+If I had another iteration:
+
+1. **Data persistence**: Add save_to_json() and load_from_json() methods so pets and tasks survive app restarts
+2. **Time validation**: Validate time input (check for valid HH:MM format) to prevent silent failures
+3. **Duration-based conflict detection**: Instead of exact-time matching, detect overlapping durations (task 08:00-08:30 conflicts with 08:15-08:45)
+4. **Owner preferences**: Add owner availability windows (e.g., "can only do walks 8-9am") that the scheduler respects
+5. **Notifications/reminders**: Push notifications when a task's scheduled time approaches
 
 **c. Key takeaway**
 
-- What is one important thing you learned about designing systems or working with AI on this project?
+**The most important lesson: Human judgment + AI scaffolding > either alone.**
+
+I could have asked AI to write the entire project, but instead I:
+- Used AI to bootstrap UML and class skeletons (fast, reduces blank-page paralysis)
+- Implemented and tested myself (builds deep understanding)
+- Asked AI for specific algorithm implementations (sorting, conflict detection)
+- Tested AI suggestions before committing (caught encoding issues)
+
+This collaboration model meant:
+- I understood *why* each design choice was made (not just copy-pasted code)
+- I caught edge cases AI missed (cross-platform issues)
+- The project feels like "my" system, guided by AI, not "AI's" system that I inherited
+- I developed better prompting skills by being specific about what I needed
+
+Working with AI is like pair programming with someone who's fast at scaffolding but sometimes misses details. The human (me) provides judgment, testing, and final polish.
