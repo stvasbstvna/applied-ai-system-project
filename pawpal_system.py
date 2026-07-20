@@ -22,7 +22,7 @@ class Task:
         self.time = new_time
 
     def __str__(self) -> str:
-        status = "✓" if self.completed else "○"
+        status = "[X]" if self.completed else "[ ]"
         return f"{status} [{self.priority.upper()}] {self.time} - {self.description} ({self.duration_minutes}min)"
 
 
@@ -120,7 +120,7 @@ class Scheduler:
         for task in tasks:
             if task.time in time_slots:
                 warnings.append(
-                    f"⚠ Conflict: '{task.description}' and '{time_slots[task.time].description}' "
+                    f"[CONFLICT] '{task.description}' and '{time_slots[task.time].description}' "
                     f"are both scheduled at {task.time}"
                 )
             else:
@@ -154,7 +154,7 @@ class Scheduler:
     def get_daily_plan(self, date_str: str = None) -> str:
         """Return a formatted daily plan."""
         tasks = self.sort_by_priority(self.owner.get_all_tasks())
-        plan = "📅 Daily Schedule:\n"
+        plan = "DAILY SCHEDULE:\n"
 
         if not tasks:
             plan += "  No tasks scheduled.\n"

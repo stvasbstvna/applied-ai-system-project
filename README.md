@@ -44,51 +44,125 @@ pip install -r requirements.txt
 
 ## 🖥️ Sample Output
 
-Paste a sample of your app's CLI or Streamlit output here so a reader can see what a generated plan looks like:
+Run `python main.py` to see the CLI demo in action. Here's a sample:
 
 ```
-# e.g.:
-# Daily plan for Biscuit (Golden Retriever):
-#   08:00 — Morning walk (30 min) [priority: high]
-#   09:00 — Feeding (10 min) [priority: high]
-#   ...
+[CREATED] Owner: Jordan (0 pets)
+
+Pets: Mochi (Golden Retriever, age 3), Luna (Cat, age 2)
+
+============================================================
+ALL TASKS (Sorted by Time):
+============================================================
+  [ ] [HIGH] 08:00 - Morning walk (30min)
+  [ ] [HIGH] 08:00 - Feeding (5min)
+  [ ] [HIGH] 08:30 - Breakfast (10min)
+  [ ] [MEDIUM] 10:00 - Playtime (20min)
+  [ ] [HIGH] 12:00 - Litter box cleaning (5min)
+  [ ] [HIGH] 14:00 - Afternoon walk (30min)
+  [ ] [MEDIUM] 15:00 - Play session (15min)
+  [ ] [MEDIUM] 16:00 - Training session (15min)
+  [ ] [HIGH] 18:00 - Dinner (10min)
+  [ ] [HIGH] 18:00 - Feeding (5min)
+
+============================================================
+TASKS SORTED BY PRIORITY (High > Medium > Low):
+============================================================
+  [ ] [HIGH] 08:00 - Morning walk (30min)
+  [ ] [HIGH] 08:00 - Feeding (5min)
+  [ ] [HIGH] 08:30 - Breakfast (10min)
+  [ ] [HIGH] 12:00 - Litter box cleaning (5min)
+  [ ] [HIGH] 14:00 - Afternoon walk (30min)
+  [ ] [HIGH] 18:00 - Dinner (10min)
+  [ ] [HIGH] 18:00 - Feeding (5min)
+  [ ] [MEDIUM] 10:00 - Playtime (20min)
+  [ ] [MEDIUM] 15:00 - Play session (15min)
+  [ ] [MEDIUM] 16:00 - Training session (15min)
+
+============================================================
+CHECKING FOR TIME CONFLICTS:
+============================================================
+  [CONFLICT] 'Feeding' and 'Morning walk' are both scheduled at 08:00
+  [CONFLICT] 'Feeding' and 'Dinner' are both scheduled at 18:00
 ```
 
 ## 🧪 Testing PawPal+
 
 ```bash
 # Run the full test suite:
-pytest
-
-# Run with coverage:
-pytest --cov
+python -m pytest tests/test_pawpal.py -v
 ```
+
+The test suite includes **19 passing tests** covering:
+- Task creation and completion
+- Pet management and task filtering
+- Owner management across multiple pets
+- Scheduler sorting (by time and priority)
+- Scheduler filtering (by pet and status)
+- Conflict detection
+- Recurring task handling
 
 Sample test output:
 
 ```
-# Paste your pytest output here
+============================= test session starts =============================
+tests/test_pawpal.py::TestTask::test_task_creation PASSED                [  5%]
+tests/test_pawpal.py::TestTask::test_mark_complete PASSED                [ 10%]
+tests/test_pawpal.py::TestTask::test_reschedule PASSED                   [ 15%]
+tests/test_pawpal.py::TestPet::test_pet_creation PASSED                  [ 21%]
+tests/test_pawpal.py::TestPet::test_add_task PASSED                      [ 26%]
+tests/test_pawpal.py::TestPet::test_add_multiple_tasks PASSED            [ 31%]
+tests/test_pawpal.py::TestPet::test_get_incomplete_tasks PASSED          [ 36%]
+tests/test_pawpal.py::TestPet::test_remove_task PASSED                   [ 42%]
+tests/test_pawpal.py::TestOwner::test_owner_creation PASSED              [ 47%]
+tests/test_pawpal.py::TestOwner::test_add_pet PASSED                     [ 52%]
+tests/test_pawpal.py::TestOwner::test_get_all_tasks PASSED               [ 57%]
+tests/test_pawpal.py::TestOwner::test_remove_pet PASSED                  [ 63%]
+tests/test_pawpal.py::TestScheduler::test_sort_by_time PASSED            [ 68%]
+tests/test_pawpal.py::TestScheduler::test_sort_by_priority PASSED        [ 73%]
+tests/test_pawpal.py::TestScheduler::test_filter_by_pet PASSED           [ 78%]
+tests/test_pawpal.py::TestScheduler::test_filter_by_status PASSED        [ 84%]
+tests/test_pawpal.py::TestScheduler::test_detect_conflicts PASSED        [ 89%]
+tests/test_pawpal.py::TestScheduler::test_handle_recurring_daily PASSED  [ 94%]
+tests/test_pawpal.py::TestScheduler::test_schedule_tasks_returns_sorted  [100%]
+
+============================= 19 passed in 0.07s =============================
 ```
+
+**Confidence Level:** 5/5 stars - All core behaviors are thoroughly tested and pass.
 
 ## 📐 Smarter Scheduling
 
-> Fill in once you've implemented scheduling logic.
+The PawPal+ system includes intelligent scheduling algorithms:
 
 | Feature | Method(s) | Notes |
 |---------|-----------|-------|
-| Task sorting | | e.g., by priority, duration |
-| Filtering | | e.g., skip tasks if time runs out |
-| Conflict handling | | e.g., overlapping time slots |
-| Recurring tasks | | e.g., daily vs. weekly |
+| Task sorting by time | `Scheduler.sort_by_time()` | Sorts tasks chronologically (HH:MM format) |
+| Task sorting by priority | `Scheduler.sort_by_priority()` | Sorts by priority (high > medium > low), then by time |
+| Filter by pet | `Scheduler.filter_by_pet(tasks, pet_name)` | Returns only tasks for a specific pet |
+| Filter by status | `Scheduler.filter_by_status(tasks, completed)` | Returns completed or incomplete tasks |
+| Conflict detection | `Scheduler.detect_conflicts(tasks)` | Identifies tasks scheduled at the same time |
+| Recurring tasks | `Scheduler.handle_recurring(task)` | Creates next occurrence for daily/weekly tasks |
+| Daily plan generation | `Scheduler.get_daily_plan()` | Returns formatted daily schedule |
 
 ## 📸 Demo Walkthrough
 
-Describe your app in numbered steps so a reader can follow along without watching a video:
+### CLI Demo (`python main.py`)
 
-1. <!-- Describe this step -->
-2. <!-- Describe this step -->
-3. <!-- Describe this step -->
-4. <!-- Describe this step -->
-5. <!-- Add more steps as needed -->
+1. **Owner & Pet Setup**: System creates an owner (Jordan) and adds two pets (Mochi the dog, Luna the cat)
+2. **Task Creation**: Multiple care tasks are added to each pet (walks, feeding, playtime, etc.) with priority levels (high/medium/low)
+3. **Sorting by Time**: System displays all tasks in chronological order (08:00 → 18:00)
+4. **Sorting by Priority**: Tasks are reorganized with high-priority tasks first, respecting the owner's needs
+5. **Pet-Specific Filtering**: Shows only Mochi's tasks (6 items) and Luna's tasks (4 items) separately
+6. **Incomplete Task Filtering**: Displays only tasks not yet completed
+7. **Task Completion**: Demonstrates marking a task complete (Morning walk: [ ] → [X])
+8. **Conflict Detection**: Identifies scheduling conflicts (e.g., Morning walk and Feeding both at 08:00)
+9. **Recurring Task Logic**: Shows how daily tasks would reschedule for the next day
+10. **Daily Plan**: Displays the final prioritized schedule ready for the pet owner
 
-**Screenshot or video** *(optional)*: <!-- Insert a screenshot or link to a demo video here -->
+### Key Scheduler Behaviors Shown:
+- Tasks with the same priority are ordered by time
+- High-priority care tasks (walks, feeding) appear before medium-priority tasks
+- Conflicts alert the owner to potential scheduling issues
+- The system handles multiple pets without confusion
+- Tasks can be marked complete and tracked
