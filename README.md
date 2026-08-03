@@ -1,173 +1,212 @@
-# PawPal+ (Module 2 Project)
+# FocusPath
 
-You are building **PawPal+**, a Streamlit app that helps a pet owner plan care tasks for their pet.
+FocusPath is a local-first applied AI productivity system for people who have many responsibilities but do not know what to work on next. It turns saved tasks and goals into transparent priorities, realistic time-blocked plans, grounded answers, and measurable focus history without silently changing user data.
 
-## Scenario
+## Problem and target users
 
-A busy pet owner needs help staying consistent with pet care. They want an assistant that can:
+Task lists capture work but rarely help a person choose a realistic next action. FocusPath is designed for students, early-career professionals, and anyone who feels overwhelmed by deadlines, goals, or competing obligations.
 
-- Track pet care tasks (walks, feeding, meds, enrichment, grooming, etc.)
-- Consider constraints (time available, priority, owner preferences)
-- Produce a daily plan and explain why it chose that plan
+## Original base project
 
-Your job is to design the system first (UML), then implement the logic in Python, then connect it to the Streamlit UI.
+This project extends **PawPal+**, the Module 2 pet-care scheduler in this repository's Git history. PawPal+ let an owner create pets and care tasks, sort tasks by time or a manually selected priority, mark tasks complete, and detect exact-time conflicts. FocusPath preserves its separation of UI, domain logic, command-line evidence, and tests while replacing the pet-specific in-memory model with a persistent applied AI planning system.
 
-## What you will build
+## What changed
 
-Your final app should:
+- SQLite persistence for tasks, goals, notes, and focus sessions.
+- Validated task CRUD with deadlines, duration, importance, difficulty, category, and goal connections.
+- Deterministic priority scoring with a visible point-by-point explanation.
+- Capacity-aware daily planning with breaks, buffers, overload warnings, and difficult-task splitting.
+- Structured goal breakdown with human confirmation before steps become tasks.
+- Multi-source RAG over user records and a curated productivity knowledge base.
+- Optional structured OpenAI responses with retries, timeouts, validation, and offline fallbacks.
+- Focus timer, reflection records, insights, XP, levels, streaks, and restrained achievements.
+- Privacy-conscious logging and a nine-case reliability evaluation.
 
-- Let a user enter basic owner + pet info
-- Let a user add/edit tasks (duration + priority at minimum)
-- Generate a daily schedule/plan based on constraints and priorities
-- Display the plan clearly (and ideally explain the reasoning)
-- Include tests for the most important scheduling behaviors
+## Architecture
 
-## Getting started
+The Streamlit UI calls tested service modules rather than accessing SQLite or model APIs directly. Deterministic scoring and planning happen before optional model explanation. The RAG pipeline converts tasks, goals, notes, sessions, and knowledge articles into token vectors, retrieves relevant records, passes only that context to the model, validates source IDs, and falls back safely when configuration or output is invalid.
 
-### Setup
+The implementation-matched Mermaid source is in [`diagrams/architecture.mmd`](diagrams/architecture.mmd).
 
-```bash
+## Technology
+
+- Python 3.10+
+- Streamlit 1.57+
+- SQLite from the Python standard library
+- Pydantic 2
+- OpenAI Python SDK and Responses API (optional)
+- Pytest
+
+## Project structure
+
+```text
+app.py                     Streamlit entry point and navigation
+app_pages/                 Dashboard, tasks, goals, focus, planner, insights, resources, settings
+src/                       Models, persistence, services, scoring, planning, AI and RAG logic
+data/                      Curated knowledge; runtime database is ignored
+diagrams/architecture.mmd  Required Mermaid architecture source
+tests/                     Automated test suite
+evaluate.py                Nine-case reliability harness
+evaluation_results.json    Latest parseable evaluation output
+model_card.md              Responsible AI reflection and limitations
+ai_interactions.md         Concise development/action trace
+```
+
+## Installation
+
+1. Clone the repository and enter it.
+2. Create a virtual environment.
+3. Activate it.
+4. Install the declared dependencies.
+
+Windows PowerShell:
+
+```powershell
 python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-### Suggested workflow
-
-1. Read the scenario carefully and identify requirements and edge cases.
-2. Draft a UML diagram (classes, attributes, methods, relationships).
-3. Convert UML into Python class stubs (no logic yet).
-4. Implement scheduling logic in small increments.
-5. Add tests to verify key behaviors.
-6. Connect your logic to the Streamlit UI in `app.py`.
-7. Refine UML so it matches what you actually built.
-
-## 🖥️ Sample Output
-
-Run `python main.py` to see the CLI demo in action. Here's a sample:
-
-```
-[CREATED] Owner: Jordan (0 pets)
-
-Pets: Mochi (Golden Retriever, age 3), Luna (Cat, age 2)
-
-============================================================
-ALL TASKS (Sorted by Time):
-============================================================
-  [ ] [HIGH] 08:00 - Morning walk (30min)
-  [ ] [HIGH] 08:00 - Feeding (5min)
-  [ ] [HIGH] 08:30 - Breakfast (10min)
-  [ ] [MEDIUM] 10:00 - Playtime (20min)
-  [ ] [HIGH] 12:00 - Litter box cleaning (5min)
-  [ ] [HIGH] 14:00 - Afternoon walk (30min)
-  [ ] [MEDIUM] 15:00 - Play session (15min)
-  [ ] [MEDIUM] 16:00 - Training session (15min)
-  [ ] [HIGH] 18:00 - Dinner (10min)
-  [ ] [HIGH] 18:00 - Feeding (5min)
-
-============================================================
-TASKS SORTED BY PRIORITY (High > Medium > Low):
-============================================================
-  [ ] [HIGH] 08:00 - Morning walk (30min)
-  [ ] [HIGH] 08:00 - Feeding (5min)
-  [ ] [HIGH] 08:30 - Breakfast (10min)
-  [ ] [HIGH] 12:00 - Litter box cleaning (5min)
-  [ ] [HIGH] 14:00 - Afternoon walk (30min)
-  [ ] [HIGH] 18:00 - Dinner (10min)
-  [ ] [HIGH] 18:00 - Feeding (5min)
-  [ ] [MEDIUM] 10:00 - Playtime (20min)
-  [ ] [MEDIUM] 15:00 - Play session (15min)
-  [ ] [MEDIUM] 16:00 - Training session (15min)
-
-============================================================
-CHECKING FOR TIME CONFLICTS:
-============================================================
-  [CONFLICT] 'Feeding' and 'Morning walk' are both scheduled at 08:00
-  [CONFLICT] 'Feeding' and 'Dinner' are both scheduled at 18:00
-```
-
-## 🧪 Testing PawPal+
+macOS or Linux:
 
 ```bash
-# Run the full test suite:
-python -m pytest tests/test_pawpal.py -v
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-The test suite includes **21 passing tests** covering:
-- Task creation and completion
-- Pet management and task filtering
-- Owner management across multiple pets
-- Scheduler sorting (by time and priority)
-- Scheduler filtering (by pet and status)
-- Conflict detection
-- Recurring task handling
-- Weighted task scoring and optimization
+## Environment variables
 
-Sample test output:
+FocusPath works without a model API key. Copy `.env.example` as a reference and set variables in your shell or deployment environment:
 
-```
-============================= test session starts =============================
-tests/test_pawpal.py::TestTask::test_task_creation PASSED                [  5%]
-tests/test_pawpal.py::TestTask::test_mark_complete PASSED                [ 10%]
-tests/test_pawpal.py::TestTask::test_reschedule PASSED                   [ 15%]
-tests/test_pawpal.py::TestPet::test_pet_creation PASSED                  [ 21%]
-tests/test_pawpal.py::TestPet::test_add_task PASSED                      [ 26%]
-tests/test_pawpal.py::TestPet::test_add_multiple_tasks PASSED            [ 31%]
-tests/test_pawpal.py::TestPet::test_get_incomplete_tasks PASSED          [ 36%]
-tests/test_pawpal.py::TestPet::test_remove_task PASSED                   [ 42%]
-tests/test_pawpal.py::TestOwner::test_owner_creation PASSED              [ 47%]
-tests/test_pawpal.py::TestOwner::test_add_pet PASSED                     [ 52%]
-tests/test_pawpal.py::TestOwner::test_get_all_tasks PASSED               [ 57%]
-tests/test_pawpal.py::TestOwner::test_remove_pet PASSED                  [ 63%]
-tests/test_pawpal.py::TestScheduler::test_sort_by_time PASSED            [ 68%]
-tests/test_pawpal.py::TestScheduler::test_sort_by_priority PASSED        [ 73%]
-tests/test_pawpal.py::TestScheduler::test_filter_by_pet PASSED           [ 78%]
-tests/test_pawpal.py::TestScheduler::test_filter_by_status PASSED        [ 84%]
-tests/test_pawpal.py::TestScheduler::test_detect_conflicts PASSED        [ 89%]
-tests/test_pawpal.py::TestScheduler::test_handle_recurring_daily PASSED  [ 94%]
-tests/test_pawpal.py::TestScheduler::test_schedule_tasks_returns_sorted PASSED   [ 90%]
-tests/test_pawpal.py::TestScheduler::test_calculate_task_score PASSED            [ 95%]
-tests/test_pawpal.py::TestScheduler::test_get_optimized_schedule PASSED          [100%]
-
-============================= 21 passed in 0.08s =============================
+```text
+OPENAI_API_KEY=your_key_here
+OPENAI_MODEL=gpt-5.6-terra
+FOCUSPATH_DATABASE_PATH=data/focuspath.db
 ```
 
-**Confidence Level:** 5/5 stars - All core behaviors are thoroughly tested and pass.
+Never commit a real key. Without `OPENAI_API_KEY`, validated deterministic fallbacks remain available and the Settings page clearly displays offline mode.
 
-## 📐 Smarter Scheduling
+## Run
 
-The PawPal+ system includes intelligent scheduling algorithms:
+```bash
+streamlit run app.py
+```
 
-| Feature | Method(s) | Notes |
-|---------|-----------|-------|
-| Task sorting by time | `Scheduler.sort_by_time()` | Sorts tasks chronologically (HH:MM format) |
-| Task sorting by priority | `Scheduler.sort_by_priority()` | Sorts by priority (high > medium > low), then by time |
-| Filter by pet | `Scheduler.filter_by_pet(tasks, pet_name)` | Returns only tasks for a specific pet |
-| Filter by status | `Scheduler.filter_by_status(tasks, completed)` | Returns completed or incomplete tasks |
-| Conflict detection | `Scheduler.detect_conflicts(tasks)` | Identifies tasks scheduled at the same time |
-| Recurring tasks | `Scheduler.handle_recurring(task)` | Creates next occurrence for daily/weekly tasks |
-| Daily plan generation | `Scheduler.get_daily_plan()` | Returns formatted daily schedule |
-| Weighted task scoring | `Scheduler.calculate_task_score(task)` | Calculates priority score (high > medium > low) |
-| Optimized scheduling | `Scheduler.get_optimized_schedule()` | Sorts by score, then by time |
+Open the local address printed by Streamlit. Create a goal and tasks first, then inspect the dashboard, generate a daily plan, run a focus session, or ask the Resources assistant about saved information.
 
-## 📸 Demo Walkthrough
+## Test and evaluate
 
-### CLI Demo (`python main.py`)
+```bash
+python -m pytest -q
+python evaluate.py
+```
 
-1. **Owner & Pet Setup**: System creates an owner (Jordan) and adds two pets (Mochi the dog, Luna the cat)
-2. **Task Creation**: Multiple care tasks are added to each pet (walks, feeding, playtime, etc.) with priority levels (high/medium/low)
-3. **Sorting by Time**: System displays all tasks in chronological order (08:00 → 18:00)
-4. **Sorting by Priority**: Tasks are reorganized with high-priority tasks first, respecting the owner's needs
-5. **Pet-Specific Filtering**: Shows only Mochi's tasks (6 items) and Luna's tasks (4 items) separately
-6. **Incomplete Task Filtering**: Displays only tasks not yet completed
-7. **Task Completion**: Demonstrates marking a task complete (Morning walk: [ ] → [X])
-8. **Conflict Detection**: Identifies scheduling conflicts (e.g., Morning walk and Feeding both at 08:00)
-9. **Recurring Task Logic**: Shows how daily tasks would reschedule for the next day
-10. **Daily Plan**: Displays the final prioritized schedule ready for the pet owner
+Latest verified results:
 
-### Key Scheduler Behaviors Shown:
-- Tasks with the same priority are ordered by time
-- High-priority care tasks (walks, feeding) appear before medium-priority tasks
-- Conflicts alert the owner to potential scheduling issues
-- The system handles multiple pets without confusion
-- Tasks can be marked complete and tracked
+```text
+Pytest: 50 passed
+Total cases: 9
+Passed: 9
+Failed: 0
+Pass rate: 100.0%
+```
+
+The evaluation covers empty tasks, invalid dates, overdue work, priority ordering, overloaded schedules, retrieval relevance, insufficient context, malformed structured output, and missing API configuration.
+
+## Sample interactions
+
+### 1. Explain a priority
+
+```text
+Input task:
+  Submit final project
+  Importance: High
+  Deadline: overdue by 2 days
+  Estimate: 45 minutes
+
+Output:
+  Score 75
+  High importance (+30) · Overdue by 2 day(s) (+40) · 45-minute effort (+5)
+```
+
+### 2. Plan an overloaded morning
+
+```text
+Input:
+  Available: 9:00 AM–11:00 AM
+  Energy: Medium
+  Focus block: 25 minutes
+  Break: 5 minutes
+  Saved work: three 120-minute tasks
+
+Output:
+  Available: 120 minutes
+  Safe focus capacity: no more than 102 minutes
+  Warning: 3 task(s) do not fit safely in this window. They were left unscheduled.
+```
+
+### 3. Ground a focus question
+
+```text
+Input:
+  How should I study if I lose focus after 20 minutes?
+
+Retrieved source:
+  Short focus cycles · productivity guide
+
+Output:
+  Use a 20-minute focus block followed by a 5-minute break. Define one visible
+  outcome before starting and remove unrelated materials from view.
+```
+
+### 4. Reject an unsupported question
+
+```text
+Input:
+  What is my sister's flight number?
+
+Output:
+  I don't have enough saved context to answer that yet. Add a relevant task,
+  goal, note, or focus record and try again.
+```
+
+Additional reproducible evidence is recorded in [`demo_evidence.md`](demo_evidence.md).
+
+## Design decisions
+
+- **Deterministic before generative:** deadlines and scores are calculated in code so the model cannot rewrite facts.
+- **Local-first persistence:** SQLite provides reproducibility without requiring a hosted database.
+- **Grounded RAG:** retrieved context materially determines the response, and used sources are displayed.
+- **Human approval:** generated goal steps are saved only after individual selection and explicit confirmation.
+- **Graceful degradation:** every core workflow remains functional without a paid API.
+- **Calm UI:** native Streamlit components, one primary accent, accessible labels, limited metrics, and no decorative animation.
+
+## Trade-offs
+
+- Lexical token-vector retrieval is transparent and dependency-light but less semantic than an embedding model.
+- The single-user local database is appropriate for an educational MVP but not multi-user deployment.
+- The browser timer records sessions while the Streamlit session is open; it is not an operating-system service.
+- Gamification is intentionally simple so it supports rather than competes with productivity.
+
+## Testing summary
+
+Automated tests cover validation, persistence, CRUD, priority scoring, planner capacity, overload behavior, AI fallbacks, goal confirmation data, RAG relevance, citation grounding, focus records, insights thresholds, and gamification. During evaluation, a Windows temporary-database cleanup lock was discovered in the harness; cleanup handling was corrected and all nine cases were rerun successfully.
+
+## Known limitations
+
+- No authentication, cloud synchronization, or multi-user isolation.
+- No calendar or email integration.
+- The optional live model path requires the user's API access and may incur usage cost.
+- A live paid model request is not included in the committed automated tests.
+- Retrieval uses words rather than hosted embeddings and may miss distant synonyms.
+- Most-productive-time conclusions require at least three focus records and remain a simple frequency estimate.
+- FocusPath is a productivity aid, not medical, mental-health, or diagnostic software.
+
+## Future roadmap
+
+After the MVP is evaluated with real users: optional semantic embeddings, Google Calendar read-only import, cloud backup, accessibility testing, mobile-responsive refinements, and a larger human-rated evaluation set. Gmail modification, automatic event cancellation, website blocking, application blocking, Spotify, complex avatars, health diagnosis, and sleep recommendations remain explicitly out of scope.
+
+## Reflection
+
+This project demonstrated that the most reliable AI product design often puts deterministic rules, schemas, retrieval, and confirmation around a smaller generative step. The important engineering work was not merely producing text; it was controlling what context the model receives, validating what returns, and preserving useful behavior when the model is unavailable. The required responsible-AI collaboration reflection is in [`model_card.md`](model_card.md).

@@ -1,0 +1,41 @@
+flowchart LR
+    User["User"] --> UI["Streamlit UI"]
+    UI --> Confirm["Human confirmation"]
+    UI --> Tasks["Task and goal services"]
+    UI --> Focus["Focus service"]
+    UI --> Planner["Daily planner workflow"]
+    UI --> RAG["RAG pipeline"]
+
+    Tasks --> SQLite[("SQLite: tasks, goals, notes, sessions")]
+    Focus --> SQLite
+    Planner --> Priority["Deterministic priority engine"]
+    Priority --> SQLite
+    Confirm --> Tasks
+
+    RAG --> Retriever["Multi-source retriever"]
+    Retriever --> Vector["Token vector index"]
+    Vector --> SQLite
+    Vector --> KB["Curated productivity knowledge base"]
+    Retriever --> Context["Retrieved grounded context"]
+    Context --> Model["OpenAI Responses API"]
+    Model --> Validator["Pydantic output validator"]
+    Validator -->|"valid"| Answer["Grounded answer + source IDs"]
+    Validator -->|"invalid, timeout, or missing key"| Fallback["Deterministic fallback"]
+    Fallback --> Answer
+    Answer --> UI
+
+    Planner --> Model
+    Model --> Validator
+    Confirm -->|"approved generated steps"| SQLite
+
+    UI --> Log["Privacy-conscious operation log"]
+    Tasks --> Log
+    Planner --> Log
+    RAG --> Log
+    Focus --> Log
+
+    Eval["Pytest + evaluate.py"] --> Tasks
+    Eval --> Priority
+    Eval --> Planner
+    Eval --> RAG
+    Eval --> Validator

@@ -1,0 +1,53 @@
+{
+  "total_cases": 9,
+  "passed": 9,
+  "failed": 0,
+  "pass_rate": 100.0,
+  "results": [
+    {
+      "name": "empty_task_handling",
+      "passed": true,
+      "detail": "Returned a safe empty plan"
+    },
+    {
+      "name": "invalid_dates",
+      "passed": true,
+      "detail": "Invalid date rejected by schema validation"
+    },
+    {
+      "name": "overdue_tasks",
+      "passed": true,
+      "detail": "Overdue high-importance task ranked first"
+    },
+    {
+      "name": "priority_ordering",
+      "passed": true,
+      "detail": "Importance affects deterministic order"
+    },
+    {
+      "name": "overloaded_schedules",
+      "passed": true,
+      "detail": "Unsafe overflow was left unscheduled"
+    },
+    {
+      "name": "retrieval_relevance",
+      "passed": true,
+      "detail": "Relevant saved task retrieved"
+    },
+    {
+      "name": "insufficient_context",
+      "passed": true,
+      "detail": "Unknown personal context was not invented"
+    },
+    {
+      "name": "invalid_model_output",
+      "passed": true,
+      "detail": "Malformed structured output rejected"
+    },
+    {
+      "name": "missing_api_configuration",
+      "passed": true,
+      "detail": "Deterministic advice returned without an API key"
+    }
+  ]
+}
