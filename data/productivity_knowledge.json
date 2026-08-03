@@ -1,0 +1,22 @@
+[
+  {
+    "id": "kb-focus-20",
+    "title": "Short focus cycles",
+    "content": "If attention fades after about 20 minutes, use a 20-minute focus block followed by a 5-minute break. Define one visible outcome before starting and remove unrelated materials from view."
+  },
+  {
+    "id": "kb-overload",
+    "title": "Planning under overload",
+    "content": "When required work exceeds available time, protect urgent high-impact work, reduce scope, and explicitly postpone lower-priority tasks. Leave buffer time instead of filling every minute."
+  },
+  {
+    "id": "kb-starting",
+    "title": "Reducing task-start friction",
+    "content": "Turn a vague or difficult task into a first action that can be completed in 10 to 25 minutes. A concrete starting step is easier to begin than an entire project."
+  },
+  {
+    "id": "kb-breaks",
+    "title": "Useful breaks",
+    "content": "A short break should change posture or attention without creating a new distraction. Stand, stretch, drink water, or look away from the screen, then return at a defined time."
+  }
+]
