@@ -1,0 +1,131 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║              OAUTH CLIENT SETUP - WHAT TO DO RIGHT NOW                     ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+YOU ARE HERE: "Create OAuth client ID" page
+
+WHAT YOU SEE:
+  Application type: Web application  ❌ WRONG!
+
+WHAT YOU NEED TO DO:
+
+════════════════════════════════════════════════════════════════════════════════
+
+STEP 1: CHANGE APPLICATION TYPE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. Find the dropdown that says: "Web application"
+  2. Click on it
+  3. Select: "Desktop application"  ✅ CORRECT!
+
+════════════════════════════════════════════════════════════════════════════════
+
+STEP 2: ENTER A NAME
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Name field: Enter "FocusPath" (or any name you like)
+
+  This name is only for YOUR reference in Google Cloud Console.
+  Users won't see it.
+
+════════════════════════════════════════════════════════════════════════════════
+
+STEP 3: CLICK CREATE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Find the button at the bottom and click: "CREATE"
+
+  A dialog will appear that says:
+  "OAuth 2.0 client created"
+
+════════════════════════════════════════════════════════════════════════════════
+
+STEP 4: DOWNLOAD THE FILE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  In the dialog, click: "DOWNLOAD" (or the download icon ⬇️)
+
+  This downloads a file that looks like: "client_secret_abc123.json"
+
+  📥 Check your Downloads folder for this file
+
+════════════════════════════════════════════════════════════════════════════════
+
+STEP 5: RENAME THE FILE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. Find: client_secret_abc123.json (in Downloads)
+  2. Right-click on it
+  3. Select: "Rename"
+  4. Change name to: credentials.json
+  5. Press: Enter
+
+════════════════════════════════════════════════════════════════════════════════
+
+STEP 6: MOVE TO FOCUSPATH FOLDER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  IMPORTANT: File must be in project ROOT folder!
+
+  Current location: C:\Users\sabin\Downloads\credentials.json
+  Target location:  C:\Users\sabin\OneDrive\Documents\GitHub\applied-ai-system-project\credentials.json
+
+  Steps:
+  1. Open File Explorer
+  2. Navigate to: C:\Users\sabin\OneDrive\Documents\GitHub\applied-ai-system-project\
+  3. Cut (Ctrl+X) or copy credentials.json from Downloads
+  4. Paste (Ctrl+V) into this FocusPath folder
+
+════════════════════════════════════════════════════════════════════════════════
+
+VERIFY FILE STRUCTURE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  📁 applied-ai-system-project/
+    📄 credentials.json               ✅ CORRECT LOCATION
+    📄 app.py
+    📄 README.md
+    📁 app_pages/
+    📁 src/
+    📁 data/
+    ...
+
+════════════════════════════════════════════════════════════════════════════════
+
+STEP 7: RESTART FOCUSPATH
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. Go to your terminal/command prompt where Streamlit is running
+  2. Press: Ctrl+C (to stop it)
+  3. Type: streamlit run app.py
+  4. Press: Enter
+  5. Wait for app to load
+
+════════════════════════════════════════════════════════════════════════════════
+
+STEP 8: TEST THE CONNECTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. Open: http://localhost:8501
+  2. Click: Calendar (in sidebar)
+  3. You should see: "⚠️ Not connected to Google Calendar"
+  4. Click: Connect button
+  5. Your browser will open Google login
+  6. Sign in with your Google account
+  7. Grant permission when asked
+  8. ✅ Page should now show: "✅ Connected to Google Calendar"
+
+════════════════════════════════════════════════════════════════════════════════
+
+🎉 DONE! You now have Google Calendar connected!
+
+════════════════════════════════════════════════════════════════════════════════
+
+⚠️  REMEMBER: Application type MUST be "Desktop application" NOT "Web application"
+
+If you selected "Web application" by mistake:
+  • Go back to Credentials page
+  • Delete that client
+  • Create a new one with "Desktop application" type
+
+════════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,70 @@
+{
+  "resources": [
+    {
+      "id": "book_001",
+      "title": "Deep Work",
+      "type": "book",
+      "category": "focus",
+      "author": "Cal Newport",
+      "description": "Strategies for concentrated work in a distracted world",
+      "why_helpful": "Practical techniques for deep focus and minimizing distractions",
+      "url": "https://www.amazon.com/Deep-Work-Focused-Success-Distracted/dp/1455586692"
+    },
+    {
+      "id": "podcast_001",
+      "title": "The Tim Ferriss Show",
+      "type": "podcast",
+      "category": "productivity",
+      "description": "Interviews with world-class performers",
+      "why_helpful": "Learn from people who've optimized their productivity",
+      "url": "https://tim.blog/podcast/"
+    },
+    {
+      "id": "article_001",
+      "title": "The Science of Peak Performance",
+      "type": "article",
+      "category": "focus",
+      "author": "James Clear",
+      "description": "Research-backed insights on optimal performance",
+      "why_helpful": "Evidence-based strategies for sustained productivity",
+      "url": "https://jamesclear.com/"
+    },
+    {
+      "id": "tool_001",
+      "title": "Forest",
+      "type": "tool",
+      "category": "focus",
+      "description": "Stay focused by growing a virtual forest",
+      "why_helpful": "Gamified focus sessions with ambient visuals",
+      "url": "https://www.forestapp.cc/"
+    },
+    {
+      "id": "tool_002",
+      "title": "Ambient Mixer",
+      "type": "tool",
+      "category": "focus",
+      "description": "Create ambient soundscapes for focus",
+      "why_helpful": "Background sounds scientifically shown to improve focus",
+      "url": "https://www.ambientmixer.com/"
+    },
+    {
+      "id": "book_002",
+      "title": "Atomic Habits",
+      "type": "book",
+      "category": "habits",
+      "author": "James Clear",
+      "description": "Build good habits and break bad ones",
+      "why_helpful": "Habit formation systems that actually work",
+      "url": "https://jamesclear.com/atomic-habits"
+    },
+    {
+      "id": "article_002",
+      "title": "Pomodoro Technique",
+      "type": "article",
+      "category": "time-management",
+      "description": "The 25-minute work interval method",
+      "why_helpful": "Simple, proven time management approach",
+      "url": "https://pomodorotechnique.com/"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║          GOOGLE CALENDAR SETUP - QUICK START (5 MINUTES)                   ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+⏱️  TOTAL TIME: ~5 minutes
+✅ DIFFICULTY: Easy
+📍 LOCATION: Your FocusPath project folder
+
+════════════════════════════════════════════════════════════════════════════════
+
+STEP 1: CREATE GOOGLE CLOUD PROJECT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. Open: https://console.cloud.google.com
+  2. Click: Project dropdown (top) → + NEW PROJECT
+  3. Name: "FocusPath"
+  4. Click: Create
+  5. Wait: ~30 seconds
+
+════════════════════════════════════════════════════════════════════════════════
+
+STEP 2: ENABLE CALENDAR API
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. Click: Search 🔍 (top of page)
+  2. Type: "Calendar API"
+  3. Press: Enter
+  4. Click: ENABLE (blue button)
+  5. Wait: ~10 seconds
+  ✅ You should see "API is enabled"
+
+════════════════════════════════════════════════════════════════════════════════
+
+STEP 3: CREATE OAUTH CREDENTIALS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  A. Set up OAuth Consent Screen (first time only)
+     1. Click: "Credentials" (left sidebar)
+     2. Click: + Create Credentials
+     3. Select: "OAuth 2.0 Client ID"
+     4. If prompted: Click "CONFIGURE CONSENT SCREEN"
+     5. Choose: "External" → CREATE
+     6. Fill form:
+        - App name: "FocusPath"
+        - Email: your.email@gmail.com
+     7. Click: SAVE AND CONTINUE (skip Scopes, Test users)
+     8. Click: BACK TO DASHBOARD
+
+  B. Create Desktop Application Credentials
+     1. Click: + Create Credentials
+     2. Select: OAuth 2.0 Client ID
+     3. Application type: Desktop application
+     4. Click: CREATE
+     5. A dialog appears with your credentials
+
+════════════════════════════════════════════════════════════════════════════════
+
+STEP 4: DOWNLOAD credentials.json
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. In the dialog that appears, click: DOWNLOAD
+  2. File downloads as: "client_secret_*.json"
+  3. Rename to: "credentials.json"
+
+  OR if dialog closed:
+  1. Go to: Credentials (left sidebar)
+  2. Under "OAuth 2.0 Client IDs", find your Desktop app
+  3. Click: ⬇️ Download icon
+  4. Rename file to: "credentials.json"
+
+════════════════════════════════════════════════════════════════════════════════
+
+STEP 5: PLACE IN FOCUSPATH FOLDER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. Find your FocusPath folder:
+     C:\Users\sabin\OneDrive\Documents\GitHub\applied-ai-system-project
+
+  2. Copy credentials.json into this folder:
+
+     applied-ai-system-project/
+     ├── credentials.json        ← PUT HERE
+     ├── app.py
+     ├── app_pages/
+     ├── src/
+     └── ...
+
+  3. File structure should look like:
+     📁 applied-ai-system-project/
+       📄 credentials.json       ✅ CORRECT
+       📄 app.py
+       (NOT in src/ or app_pages/)
+
+════════════════════════════════════════════════════════════════════════════════
+
+STEP 6: RESTART FOCUSPATH & CONNECT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. Stop the app: Ctrl+C (in terminal)
+  2. Start the app: streamlit run app.py
+  3. Open: http://localhost:8501
+  4. Click: Calendar (in sidebar)
+  5. You should see: "⚠️ Not connected to Google Calendar"
+  6. Click: Connect button
+  7. Sign in with your Google account
+  8. Grant permission when prompted
+  9. ✅ Done! You should see: "✅ Connected to Google Calendar"
+
+════════════════════════════════════════════════════════════════════════════════
+
+🎉 YOU'RE DONE!
+
+Your FocusPath can now:
+  ✅ View your Google Calendar
+  ✅ Create events from tasks
+  ✅ Sync your schedule
+  ✅ See calendar conflicts
+
+════════════════════════════════════════════════════════════════════════════════
+
+❓ QUICK TROUBLESHOOTING
+
+  Problem: "Connection failed. Check credentials.json exists"
+  ✅ Fix: Make sure credentials.json is in project ROOT folder, not in src/
+
+  Problem: "OAuth permission dialog doesn't appear"
+  ✅ Fix: Check browser popup blocker, allow localhost
+
+  Problem: "invalid_grant or token errors"
+  ✅ Fix: Delete token.pickle file, restart app, try again
+
+════════════════════════════════════════════════════════════════════════════════
+
+📞 NEED HELP?
+  • Check GOOGLE_CALENDAR_SETUP.md for detailed instructions
+  • Check Google Cloud Console for error messages
+  • Verify credentials.json is valid JSON (open in notepad)
+  • Try a different browser (Chrome, Firefox, Edge)
+
+════════════════════════════════════════════════════════════════════════════════

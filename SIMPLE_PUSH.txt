@@ -1,0 +1,81 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║              PUSH TO GITHUB - RUN THESE COMMANDS LOCALLY                   ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+OPEN YOUR TERMINAL/COMMAND PROMPT AND RUN THESE 4 COMMANDS:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Navigate to your project:
+
+   cd C:\Users\sabin\OneDrive\Documents\GitHub\applied-ai-system-project
+
+   ↓ PRESS ENTER
+
+
+2. Add all changes:
+
+   git add -A
+
+   ↓ PRESS ENTER
+
+
+3. Commit with message:
+
+   git commit -m "feat: Deploy all 9 phases of FocusPath - Complete implementation with all bug fixes and new features"
+
+   ↓ PRESS ENTER
+
+
+4. Push to GitHub:
+
+   git push origin local-mvp
+
+   ↓ PRESS ENTER
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ DONE!
+
+After you see:
+  "Everything up-to-date" or "branch X -> origin/X"
+
+Go to: https://github.com/stvasbstvna/applied-ai-system-project
+
+Your changes will be there! 🎉
+
+════════════════════════════════════════════════════════════════════════════════
+
+VERIFY IT WORKED:
+
+1. Open: https://github.com/stvasbstvna/applied-ai-system-project
+2. Click on: "local-mvp" or "main" branch (whichever you pushed to)
+3. You should see all these new files:
+   ✓ app_pages/calendar.py
+   ✓ app_pages/habits.py
+   ✓ src/calendar_service.py
+   ✓ src/habit_service.py
+   ✓ src/resource_service.py
+   ✓ DEPLOYMENT_COMPLETE.md
+   ✓ BUG_FIXES_APPLIED.md
+   ✓ And 20+ other files
+
+════════════════════════════════════════════════════════════════════════════════
+
+TROUBLESHOOTING:
+
+If you see: "Permission denied"
+→ Make sure you have GitHub SSH key set up, or use HTTPS with personal access token
+
+If you see: "fatal: Not a git repository"
+→ Make sure you're in the correct folder: C:\Users\sabin\OneDrive\Documents\GitHub\applied-ai-system-project
+
+If you see: "Your branch is ahead"
+→ That's good! The push will move those commits to GitHub
+
+If you see: "nothing to commit, working tree clean"
+→ Changes were already committed. Just run: git push origin local-mvp
+
+════════════════════════════════════════════════════════════════════════════════
+
+THAT'S IT! No more steps needed. Your code is now on GitHub! 🚀
