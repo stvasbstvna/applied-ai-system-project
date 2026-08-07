@@ -28,13 +28,65 @@ for key, value in {
 
 if not st.session_state.focus_active and "focus_reflection" not in st.session_state:
     with st.form("start_focus", border=True):
-        selected_label = st.selectbox("Task", list(task_options))
-        duration_mode = st.segmented_control("Session", ["Pomodoro · 25 min", "Deep focus · 50 min", "Custom"], default="Pomodoro · 25 min")
-        custom_duration = st.slider("Custom minutes", 5, 120, 30, 5, disabled=duration_mode != "Custom")
-        break_minutes = st.slider("Scheduled break", 5, 30, 5, 5)
-        start = st.form_submit_button("Start focus session", type="primary", icon=":material/play_arrow:")
+        st.subheader("⏱️ Start Focus Session", divider="blue")
+
+        selected_label = st.selectbox(
+            "Task to focus on",
+            list(task_options),
+            help="Which task will you work on?"
+        )
+
+        st.markdown("**Session duration**")
+        duration_mode = st.segmented_control(
+            "Choose a duration",
+            ["Pomodoro · 25 min", "Deep focus · 50 min", "Custom"],
+            default="Pomodoro · 25 min",
+            key="duration_mode_select"
+        )
+
+        # Always render the slider, but show/hide based on selection
+        custom_duration = st.slider(
+            "Custom minutes",
+            min_value=5,
+            max_value=120,
+            value=30,
+            step=5,
+            disabled=(duration_mode != "Custom"),
+            key="custom_duration_slider"
+        )
+
+        st.markdown("**Settings**")
+        col1, col2 = st.columns(2)
+
+        with col1:
+            break_minutes = st.slider(
+                "Break after (minutes)",
+                min_value=5,
+                max_value=30,
+                value=5,
+                step=5,
+                help="Time for a break after the focus session"
+            )
+
+        with col2:
+            audio_choice = st.selectbox(
+                "Background sound",
+                ["None", "Rain", "Café", "White noise", "Forest", "Ocean waves"],
+                help="Ambient sounds to maintain focus"
+            )
+
+        start = st.form_submit_button(
+            "▶️ Start Focus Session",
+            type="primary",
+            use_container_width=True
+        )
     if start:
-        duration = 25 if duration_mode == "Pomodoro · 25 min" else 50 if duration_mode == "Deep focus · 50 min" else custom_duration
+        if duration_mode == "Pomodoro · 25 min":
+            duration = 25
+        elif duration_mode == "Deep focus · 50 min":
+            duration = 50
+        else:
+            duration = custom_duration if custom_duration else 30
         selected_task = task_options[selected_label]
         st.session_state.focus_task_id = selected_task.id if selected_task else None
         st.session_state.focus_task_title = selected_task.title if selected_task else "General focus"
@@ -43,6 +95,7 @@ if not st.session_state.focus_active and "focus_reflection" not in st.session_st
         st.session_state.focus_planned_seconds = duration * 60
         st.session_state.focus_last_tick = clock.time()
         st.session_state.focus_paused = False
+        st.session_state.focus_audio = audio_choice
         st.session_state.focus_active = True
         st.rerun()
 
@@ -58,30 +111,63 @@ def focus_timer():
     st.session_state.focus_last_tick = now
     remaining = st.session_state.focus_remaining
     minutes, seconds = divmod(remaining, 60)
-    with st.container(border=True, horizontal_alignment="center"):
-        st.caption(st.session_state.focus_task_title)
-        st.title(f"{minutes:02d}:{seconds:02d}")
-        state = "Paused" if st.session_state.focus_paused else "In progress"
-        st.badge(state, color="orange" if st.session_state.focus_paused else "green")
-        st.caption(f"A {st.session_state.focus_break_minutes}-minute break is scheduled afterward.")
-        with st.container(horizontal=True, horizontal_alignment="center"):
-            if not st.session_state.focus_paused:
-                if st.button("Pause", icon=":material/pause:", key="focus_pause"):
-                    st.session_state.focus_paused = True
-            else:
-                if st.button("Resume", icon=":material/play_arrow:", key="focus_resume"):
-                    st.session_state.focus_paused = False
-                    st.session_state.focus_last_tick = clock.time()
-            complete = st.button("Complete session", type="primary", icon=":material/check:", key="focus_complete")
-        if remaining == 0 or complete:
-            elapsed_minutes = max(1, round((st.session_state.focus_planned_seconds - remaining) / 60))
-            st.session_state.focus_reflection = {
-                "task_id": st.session_state.focus_task_id,
-                "task_title": st.session_state.focus_task_title,
-                "duration_minutes": elapsed_minutes,
-            }
+
+    # Phase 7: Enhanced timer display
+    with st.container(border=True):
+        col1, col2, col3 = st.columns([1, 2, 1], gap="large")
+
+        with col2:
+            st.caption(f"📝 {st.session_state.focus_task_title}")
+            # Large timer display
+            st.markdown(f"<h1 style='text-align: center; font-size: 72px;'>{minutes:02d}:{seconds:02d}</h1>", unsafe_allow_html=True)
+
+            # Progress bar
+            progress = max(0, (st.session_state.focus_planned_seconds - remaining) / st.session_state.focus_planned_seconds)
+            st.progress(progress)
+
+            state = "⏸️ Paused" if st.session_state.focus_paused else "▶️ In progress"
+            st.caption(state)
+
+            # Audio indicator
+            if st.session_state.get("focus_audio") and st.session_state.focus_audio != "None":
+                st.caption(f"🎵 {st.session_state.focus_audio} playing")
+
+    # Control buttons
+    col1, col2, col3 = st.columns(3, gap="small")
+
+    with col1:
+        if not st.session_state.focus_paused:
+            if st.button("⏸️ Pause", key="focus_pause", use_container_width=True):
+                st.session_state.focus_paused = True
+        else:
+            if st.button("▶️ Resume", key="focus_resume", use_container_width=True):
+                st.session_state.focus_paused = False
+                st.session_state.focus_last_tick = clock.time()
+
+    with col2:
+        complete = st.button(
+            "✅ Complete",
+            type="primary",
+            key="focus_complete",
+            use_container_width=True,
+            icon=":material/check_circle:"
+        )
+
+    with col3:
+        if st.button("❌ Stop", key="focus_stop", use_container_width=True):
             st.session_state.focus_active = False
             st.rerun()
+
+    # Handle completion
+    if remaining == 0 or complete:
+        elapsed_minutes = max(1, round((st.session_state.focus_planned_seconds - remaining) / 60))
+        st.session_state.focus_reflection = {
+            "task_id": st.session_state.focus_task_id,
+            "task_title": st.session_state.focus_task_title,
+            "duration_minutes": elapsed_minutes,
+        }
+        st.session_state.focus_active = False
+        st.rerun()
 
 
 focus_timer()

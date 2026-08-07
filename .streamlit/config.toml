@@ -6,18 +6,18 @@ showSidebarBorder = true
 font = "sans-serif"
 
 [theme.light]
-primaryColor = "#315D5A"
-backgroundColor = "#FAFAF7"
-secondaryBackgroundColor = "#F0F2ED"
-textColor = "#202522"
-borderColor = "#D9DED8"
+primaryColor = "#6366A8"
+backgroundColor = "#F7F7F9"
+secondaryBackgroundColor = "#F1F2F6"
+textColor = "#20212A"
+borderColor = "#E2E3E8"
 
 [theme.dark]
-primaryColor = "#78B8AF"
+primaryColor = "#818CF8"
 backgroundColor = "#111714"
-secondaryBackgroundColor = "#19211D"
-textColor = "#EDF3EF"
-borderColor = "#34423A"
+secondaryBackgroundColor = "#1F2937"
+textColor = "#F3F4F6"
+borderColor = "#3F4654"
 
 [theme.light.sidebar]
 backgroundColor = "#F0F2ED"

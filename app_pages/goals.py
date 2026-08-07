@@ -15,7 +15,7 @@ tasks, goals = get_services()
 st.title("Goals")
 st.caption("Connect daily work to a larger outcome. AI breakdown arrives after the core workflow is verified.")
 
-with st.form("create_goal", border=True):
+with st.form("create_goal", border=True, clear_on_submit=True):
     st.subheader("Add a goal")
     title = st.text_input("Goal", max_chars=160, placeholder="Complete my applied AI certificate")
     description = st.text_area("Why this matters", max_chars=2000)
